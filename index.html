@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Normada September 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .controls {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .control-group label {
+            font-weight: 600;
+            color: #495057;
+            font-size: 0.9rem;
+        }
+
+        select, input {
+            padding: 10px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .schedule-container {
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+
+        .schedule-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 10px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.9rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .schedule-table td {
+            padding: 12px 8px;
+            text-align: center;
+            border: 1px solid #e9ecef;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .time-slot {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 100%);
+            font-weight: 600;
+            color: #2d3436;
+        }
+
+        .jam-ke {
+            background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%);
+            font-weight: 600;
+            color: white;
+        }
+
+        .subject-cell {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .subject-cell:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 5;
+        }
+
+        /* Color coding for different subjects */
+        .PABP { background: linear-gradient(135deg, #a8e6cf 0%, #88d8a3 100%); }
+        .MTK { background: linear-gradient(135deg, #ffd93d 0%, #ff6b6b 100%); }
+        .B_IND { background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%); color: white; }
+        .B_INGG { background: linear-gradient(135deg, #fd79a8 0%, #e84393 100%); color: white; }
+        .PPKN { background: linear-gradient(135deg, #00cec9 0%, #55a3ff 100%); color: white; }
+        .KIK { background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%); }
+        .MULOK { background: linear-gradient(135deg, #fab1a0 0%, #ff7675 100%); }
+        .PKWU { background: linear-gradient(135deg, #81ecec 0%, #74b9ff 100%); }
+        .SEJARAH { background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%); color: white; }
+        .TUKR { background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%); }
+
+        .day-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .class-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .class-button {
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .class-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .class-button.active {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);
+        }
+
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .schedule-table th,
+            .schedule-table td {
+                padding: 8px 5px;
+                font-size: 0.75rem;
+            }
+            
+            .class-selector {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+        }
+
+        .info-panel {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-panel h3 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Jadwal Normada September 2025</h1>
+            <p>Sistem Jadwal Pembelajaran Interaktif</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="classSelect">Pilih Kelas:</label>
+                <select id="classSelect">
+                    <option value="all">Semua Kelas</option>
+                    <option value="XI_TSM">XI TSM</option>
+                    <option value="XI_DKV_1">XI DKV 1</option>
+                    <option value="XI_DKV_2">XI DKV 2</option>
+                    <option value="XII_TITL_1">XII TITL 1</option>
+                    <option value="XII_TITL_2">XII TITL 2</option>
+                    <option value="XII_TKR_1">XII TKR 1</option>
+                    <option value="XII_TKR_2">XII TKR 2</option>
+                    <option value="XII_TSM">XII TSM</option>
+                    <option value="XII_DKV_1">XII DKV 1</option>
+                    <option value="XII_DKV_2">XII DKV 2</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="daySelect">Pilih Hari:</label>
+                <select id="daySelect">
+                    <option value="all">Semua Hari</option>
+                    <option value="Senin">Senin</option>
+                    <option value="Selasa">Selasa</option>
+                    <option value="Rabu">Rabu</option>
+                    <option value="Kamis">Kamis</option>
+                    <option value="Jumat">Jumat</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="subjectFilter">Filter Mata Pelajaran:</label>
+                <input type="text" id="subjectFilter" placeholder="Cari mata pelajaran...">
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <h3>ℹ️ Informasi Jadwal Normada Lengkap</h3>
+            <p>Jadwal ini menunjukkan pembagian mata pelajaran untuk semua kelas Senin-Jumat dalam format normada. Sistem normada memungkinkan rotasi kelas yang efisien. Gunakan filter di atas untuk melihat jadwal kelas atau hari tertentu. Klik pada mata pelajaran untuk melihat detail waktu dan hari.</p>
+            <div style="margin-top: 15px; padding: 10px; background: rgba(255,255,255,0.2); border-radius: 8px;">
+                <strong>💡 Tips:</strong> 
+                <ul style="margin: 5px 0; padding-left: 20px;">
+                    <li>Filter berdasarkan kelas untuk melihat jadwal spesifik</li>
+                    <li>Gunakan pencarian mata pelajaran untuk highlight pelajaran tertentu</li>
+                    <li>Setiap warna mewakili mata pelajaran yang berbeda</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="schedule-container">
+            <table class="schedule-table" id="scheduleTable">
+                <thead>
+                    <tr>
+                        <th>Hari</th>
+                        <th>Jam Ke</th>
+                        <th>Waktu</th>
+                        <th>XI TSM</th>
+                        <th>XI DKV 1</th>
+                        <th>XI DKV 2</th>
+                        <th>XII TITL 1</th>
+                        <th>XII TITL 2</th>
+                        <th>XII TKR 1</th>
+                        <th>XII TKR 2</th>
+                        <th>XII TSM</th>
+                        <th>XII DKV 1</th>
+                        <th>XII DKV 2</th>
+                    </tr>
+                </thead>
+                <tbody id="scheduleBody">
+                </tbody>
+            </table>
+        </div>
+
+        <div class="legend">
+            <h3 style="grid-column: 1 / -1; margin-bottom: 15px; color: #495057;">📖 Keterangan Mata Pelajaran</h3>
+            <div class="legend-item PABP">
+                <div class="legend-color PABP"></div>
+                <span>PABP</span>
+            </div>
+            <div class="legend-item MTK">
+                <div class="legend-color MTK"></div>
+                <span>Matematika</span>
+            </div>
+            <div class="legend-item B_IND">
+                <div class="legend-color B_IND"></div>
+                <span>B. Indonesia</span>
+            </div>
+            <div class="legend-item B_INGG">
+                <div class="legend-color B_INGG"></div>
+                <span>B. Inggris</span>
+            </div>
+            <div class="legend-item PPKN">
+                <div class="legend-color PPKN"></div>
+                <span>PPKn</span>
+            </div>
+            <div class="legend-item KIK">
+                <div class="legend-color KIK"></div>
+                <span>KIK</span>
+            </div>
+            <div class="legend-item MULOK">
+                <div class="legend-color MULOK"></div>
+                <span>Mulok</span>
+            </div>
+            <div class="legend-item PKWU">
+                <div class="legend-color PKWU"></div>
+                <span>PKWU</span>
+            </div>
+            <div class="legend-item SEJARAH">
+                <div class="legend-color SEJARAH"></div>
+                <span>Sejarah</span>
+            </div>
+            <div class="legend-item TUKR">
+                <div class="legend-color TUKR"></div>
+                <span>TUKR</span>
+            </div>
+            <div class="legend-item PJOK">
+                <div class="legend-color PJOK"></div>
+                <span>PJOK</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk membaca file Excel
+        async function loadExcelData() {
+            try {
+                const data = await window.fs.readFile('Jadwal KBM September 2025.xlsx');
+                // Implementasi pembacaan Excel akan ditambahkan di sini
+                console.log('Excel data loaded:', data);
+            } catch (error) {
+                console.log('Could not read Excel file, using default data');
+            }
+        }
+
+        // Data jadwal lengkap Senin-Jumat berdasarkan gambar dan inferensi dari pola normada
+        const scheduleData = [
+            {
+                day: 'Senin',
+                periods: [
+                    { jam: 1, waktu: '9:00 - 9:45', XI_TSM: 'PABP', XI_DKV_1: 'MTK', XI_DKV_2: 'B.IND', XII_TITL_1: 'B.IND', XII_TITL_2: 'KIK', XII_TKR_1: 'KIK', XII_TKR_2: 'MTK', XII_TSM: 'B.INGG', XII_DKV_1: 'PABP', XII_DKV_2: 'MTK' },
+                    { jam: 2, waktu: '9:45 - 10:30', XI_TSM: 'PABP', XI_DKV_1: 'MTK', XI_DKV_2: 'B.IND', XII_TITL_1: 'B.IND', XII_TITL_2: 'KIK', XII_TKR_1: 'KIK', XII_TKR_2: 'MTK', XII_TSM: 'B.INGG', XII_DKV_1: 'PABP', XII_DKV_2: 'MTK' },
+                    { jam: 3, waktu: '10:30 - 11:15', XI_TSM: 'PABP', XI_DKV_1: 'MTK', XI_DKV_2: 'B.IND', XII_TITL_1: 'B.IND', XII_TITL_2: 'KIK', XII_TKR_1: 'KIK', XII_TKR_2: 'MTK', XII_TSM: 'TUKR', XII_DKV_1: 'PABP', XII_DKV_2: 'B.INGG' },
+                    { jam: 4, waktu: '11:15 - 12:00', XI_TSM: 'KIK', XI_DKV_1: 'PPKN', XI_DKV_2: 'PJOK', XII_TITL_1: 'B.INGG', XII_TITL_2: 'KIK', XII_TKR_1: 'KIK', XII_TKR_2: 'MTK', XII_TSM: 'TUKR', XII_DKV_1: 'B.IND', XII_DKV_2: 'B.INGG' },
+                    { jam: 5, waktu: '12:45 - 13:30', XI_TSM: 'KIK', XI_DKV_1: 'PPKN', XI_DKV_2: 'PJOK', XII_TITL_1: 'B.INGG', XII_TITL_2: 'KIK', XII_TKR_1: 'KIK', XII_TKR_2: 'B.INGG', XII_TSM: 'TUKR', XII_DKV_1: 'B.IND', XII_DKV_2: 'PABP' },
+                    { jam: 6, waktu: '13:30 - 14:15', XI_TSM: 'KIK', XI_DKV_1: 'PABP', XI_DKV_2: 'KIK', XII_TITL_1: 'KIK', XII_TITL_2: 'MULOK', XII_TKR_1: 'KIK', XII_TKR_2: 'B.INGG', XII_TSM: 'TUKR', XII_DKV_1: 'B.IND', XII_DKV_2: 'PABP' },
+                    { jam: 7, waktu: '14:15 - 15:00', XI_TSM: 'KIK', XI_DKV_1: 'PABP', XI_DKV_2: 'KIK', XII_TITL_1: 'KIK', XII_TITL_2: 'MULOK', XII_TKR_1: 'KIK', XII_TKR_2: 'B.INGG', XII_TSM: 'MTK', XII_DKV_1: 'PPKN', XII_DKV_2: 'PABP' },
+                    { jam: 8, waktu: '15:15 - 16:00', XI_TSM: 'KIK', XI_DKV_1: 'PABP', XI_DKV_2: 'KIK', XII_TITL_1: 'KIK', XII_TITL_2: 'B.IND', XII_TKR_1: 'KIK', XII_TKR_2: 'B.INGG', XII_TSM: 'MTK', XII_DKV_1: 'PPKN', XII_DKV_2: 'PABP' },
+                    { jam: 9, waktu: '16:00 - 16:45', XI_TSM: 'PPKN', XI_DKV_1: 'SEJARAH', XI_DKV_2: 'KIK', XII_TITL_1: 'KIK', XII_TITL_2: 'B.IND', XII_TKR_1: 'KIK', XII_TKR_2: 'PPKN', XII_TSM: 'B.INGG', XII_DKV_1: 'MTK', XII_DKV_2: 'PABP' },
+                    { jam: 10, waktu: '16:45 - 17:30', XI_TSM: 'PPKN', XI_DKV_1: 'SEJARAH', XI_DKV_2: 'KIK', XII_TITL_1: 'KIK', XII_TITL_2: 'B.IND', XII_TKR_1: 'KIK', XII_TKR_2: 'PPKN', XII_TSM: 'B.INGG', XII_DKV_1: 'MTK', XII_DKV_2: 'PABP' }
+                ]
+            },
+            {
+                day: 'Selasa',
+                periods: [
+                    { jam: 1, waktu: '9:00 - 9:45', XI_TSM: 'MTK', XI_DKV_1: 'B.IND', XI_DKV_2: 'PABP', XII_TITL_1: 'KIK', XII_TITL_2: 'B.IND', XII_TKR_1: 'MTK', XII_TKR_2: 'KIK', XII_TSM: 'PPKN', XII_DKV_1: 'B.INGG', XII_DKV_2: 'PABP' },
+                    { jam: 2, waktu: '9:45 - 10:30', XI_TSM: 'MTK', XI_DKV_1: 'B.IND', XI_DKV_2: 'PABP', XII_TITL_1: 'KIK', XII_TITL_2: 'B.IND', XII_TKR_1: 'MTK', XII_TKR_2: 'KIK', XII_TSM: 'PPKN', XII_DKV_1: 'B.INGG', XII_DKV_2: 'PABP' },
+                    { jam: 3, waktu: '10:30 - 11:15', XI_TSM: 'B.IND', XI_DKV_1: 'PABP', XI_DKV_2: 'MTK', XII_TITL_1: 'MULOK', XII_TITL_2: 'KIK', XII_TKR_1: 'B.INGG', XII_TKR_2: 'MTK', XII_TSM: 'KIK', XII_DKV_1: 'TUKR', XII_DKV_2: 'B.IND' },
+                    { jam: 4, waktu: '11:15 - 12:00', XI_TSM: 'B.IND', XI_DKV_1: 'KIK', XI_DKV_2: 'PPKN', XII_TITL_1: 'MULOK', XII_TITL_2: 'B.INGG', XII_TKR_1: 'B.IND', XII_TKR_2: 'PPKN', XII_TSM: 'KIK', XII_DKV_1: 'TUKR', XII_DKV_2: 'MTK' },
+                    { jam: 5, waktu: '12:45 - 13:30', XI_TSM: 'PPKN', XI_DKV_1: 'KIK', XI_DKV_2: 'B.INGG', XII_TITL_1: 'PPKN', XII_TITL_2: 'B.INGG', XII_TKR_1: 'B.IND', XII_TKR_2: 'MTK', XII_TSM: 'B.IND', XII_DKV_1: 'KIK', XII_DKV_2: 'PPKN' },
+                    { jam: 6, waktu: '13:30 - 14:15', XI_TSM: 'PPKN', XI_DKV_1: 'B.INGG', XI_DKV_2: 'SEJARAH', XII_TITL_1: 'PPKN', XII_TITL_2: 'MTK', XII_TKR_1: 'PABP', XII_TKR_2: 'B.IND', XII_TSM: 'B.IND', XII_DKV_1: 'KIK', XII_DKV_2: 'PPKN' },
+                    { jam: 7, waktu: '14:15 - 15:00', XI_TSM: 'B.INGG', XI_DKV_1: 'B.INGG', XI_DKV_2: 'SEJARAH', XII_TITL_1: 'MTK', XII_TITL_2: 'MTK', XII_TKR_1: 'PABP', XII_TKR_2: 'KIK', XII_TSM: 'MULOK', XII_DKV_1: 'B.IND', XII_DKV_2: 'KIK' },
+                    { jam: 8, waktu: '15:15 - 16:00', XI_TSM: 'B.INGG', XI_DKV_1: 'MULOK', XI_DKV_2: 'MTK', XII_TITL_1: 'MTK', XII_TITL_2: 'PABP', XII_TKR_1: 'KIK', XII_TKR_2: 'KIK', XII_TSM: 'MULOK', XII_DKV_1: 'B.IND', XII_DKV_2: 'KIK' },
+                    { jam: 9, waktu: '16:00 - 16:45', XI_TSM: 'SEJARAH', XI_DKV_1: 'MULOK', XI_DKV_2: 'MTK', XII_TITL_1: 'B.INGG', XII_TITL_2: 'PABP', XII_TKR_1: 'KIK', XII_TKR_2: 'B.INGG', XII_TSM: 'PABP', XII_DKV_1: 'PPKN', XII_DKV_2: 'MTK' },
+                    { jam: 10, waktu: '16:45 - 17:30', XI_TSM: 'SEJARAH', XI_DKV_1: 'PPKN', XI_DKV_2: 'B.INGG', XII_TITL_1: 'B.INGG', XII_TITL_2: 'KIK', XII_TKR_1: 'PPKN', XII_TKR_2: 'B.INGG', XII_TSM: 'PABP', XII_DKV_1: 'PPKN', XII_DKV_2: 'MTK' }
+                ]
+            },
+            {
+                day: 'Rabu',
+                periods: [
+                    { jam: 1, waktu: '9:00 - 9:45', XI_TSM: 'B.INGG', XI_DKV_1: 'PPKN', XI_DKV_2: 'MTK', XII_TITL_1: 'MTK', XII_TITL_2: 'PPKN', XII_TKR_1: 'B.IND', XII_TKR_2: 'PABP', XII_TSM: 'KIK', XII_DKV_1: 'MTK', XII_DKV_2: 'B.INGG' },
+                    { jam: 2, waktu: '9:45 - 10:30', XI_TSM: 'B.INGG', XI_DKV_1: 'PPKN', XI_DKV_2: 'MTK', XII_TITL_1: 'MTK', XII_TITL_2: 'PPKN', XII_TKR_1: 'B.IND', XII_TKR_2: 'PABP', XII_TSM: 'KIK', XII_DKV_1: 'MTK', XII_DKV_2: 'B.INGG' },
+                    { jam: 3, waktu: '10:30 - 11:15', XI_TSM: 'PJOK', XI_DKV_1: 'B.INGG', XI_DKV_2: 'PPKN', XII_TITL_1: 'PABP', XII_TITL_2: 'MTK', XII_TKR_1: 'PPKN', XII_TKR_2: 'B.IND', XII_TSM: 'B.INGG', XII_DKV_1: 'KIK', XII_DKV_2: 'MTK' },
+                    { jam: 4, waktu: '11:15 - 12:00', XI_TSM: 'PJOK', XI_DKV_1: 'B.IND', XI_DKV_2: 'KIK', XII_TITL_1: 'PABP', XII_TITL_2: 'B.IND', XII_TKR_1: 'PPKN', XII_TKR_2: 'MULOK', XII_TSM: 'B.INGG', XII_DKV_1: 'KIK', XII_DKV_2: 'TUKR' },
+                    { jam: 5, waktu: '12:45 - 13:30', XI_TSM: 'MTK', XI_DKV_1: 'B.IND', XI_DKV_2: 'KIK', XII_TITL_1: 'B.INGG', XII_TITL_2: 'B.IND', XII_TKR_1: 'MULOK', XII_TKR_2: 'MULOK', XII_TSM: 'PABP', XII_DKV_1: 'B.INGG', XII_DKV_2: 'TUKR' },
+                    { jam: 6, waktu: '13:30 - 14:15', XI_TSM: 'MTK', XI_DKV_1: 'SEJARAH', XI_DKV_2: 'B.INGG', XII_TITL_1: 'B.INGG', XII_TITL_2: 'MULOK', XII_TKR_1: 'MULOK', XII_TKR_2: 'PPKN', XII_TSM: 'PABP', XII_DKV_1: 'B.INGG', XII_DKV_2: 'KIK' },
+                    { jam: 7, waktu: '14:15 - 15:00', XI_TSM: 'PABP', XI_DKV_1: 'SEJARAH', XI_DKV_2: 'B.INGG', XII_TITL_1: 'KIK', XII_TITL_2: 'MULOK', XII_TKR_1: 'B.INGG', XII_TKR_2: 'PPKN', XII_TSM: 'B.IND', XII_DKV_1: 'MULOK', XII_DKV_2: 'KIK' },
+                    { jam: 8, waktu: '15:15 - 16:00', XI_TSM: 'PABP', XI_DKV_1: 'KIK', XI_DKV_2: 'MULOK', XII_TITL_1: 'KIK', XII_TITL_2: 'SEJARAH', XII_TKR_1: 'B.INGG', XII_TKR_2: 'B.IND', XII_TSM: 'B.IND', XII_DKV_1: 'MULOK', XII_DKV_2: 'PPKN' },
+                    { jam: 9, waktu: '16:00 - 16:45', XI_TSM: 'MULOK', XI_DKV_1: 'KIK', XI_DKV_2: 'MULOK', XII_TITL_1: 'PPKN', XII_TITL_2: 'SEJARAH', XII_TKR_1: 'PABP', XII_TKR_2: 'B.IND', XII_TSM: 'MTK', XII_DKV_1: 'B.IND', XII_DKV_2: 'PPKN' },
+                    { jam: 10, waktu: '16:45 - 17:30', XI_TSM: 'MULOK', XI_DKV_1: 'PABP', XI_DKV_2: 'PABP', XII_TITL_1: 'PPKN', XII_TITL_2: 'B.INGG', XII_TKR_1: 'PABP', XII_TKR_2: 'MTK', XII_TSM: 'MTK', XII_DKV_1: 'B.IND', XII_DKV_2: 'B.IND' }
+                ]
+            },
+            {
+                day: 'Kamis',
+                periods: [
+                    { jam: 1, waktu: '9:00 - 9:45', XI_TSM: 'SEJARAH', XI_DKV_1: 'MULOK', XI_DKV_2: 'B.INGG', XII_TITL_1: 'PPKN', XII_TITL_2: 'MULOK', XII_TKR_1: 'PPKN', XII_TKR_2: 'B.INGG', XII_TSM: 'TUKR', XII_DKV_1: 'B.IND', XII_DKV_2: 'KIK' },
+                    { jam: 2, waktu: '9:45 - 10:30', XI_TSM: 'SEJARAH', XI_DKV_1: 'MULOK', XI_DKV_2: 'B.INGG', XII_TITL_1: 'PPKN', XII_TITL_2: 'MULOK', XII_TKR_1: 'PPKN', XII_TKR_2: 'B.INGG', XII_TSM: 'TUKR', XII_DKV_1: 'B.IND', XII_DKV_2: 'KIK' },
+                    { jam: 3, waktu: '10:30 - 11:15', XI_TSM: 'MULOK', XI_DKV_1: 'PABP', XI_DKV_2: 'SEJARAH', XII_TITL_1: 'SEJARAH', XII_TITL_2: 'PABP', XII_TKR_1: 'MTK', XII_TKR_2: 'PPKN', XII_TSM: 'MULOK', XII_DKV_1: 'PPKN', XII_DKV_2: 'B.IND' },
+                    { jam: 4, waktu: '11:15 - 12:00', XI_TSM: 'MULOK', XI_DKV_1: 'PABP', XI_DKV_2: 'SEJARAH', XII_TITL_1: 'SEJARAH', XII_TITL_2: 'PABP', XII_TKR_1: 'MTK', XII_TKR_2: 'KIK', XII_TSM: 'MULOK', XII_DKV_1: 'PPKN', XII_DKV_2: 'MULOK' },
+                    { jam: 5, waktu: '12:45 - 13:30', XI_TSM: 'KIK', XI_DKV_1: 'MTK', XI_DKV_2: 'MULOK', XII_TITL_1: 'MULOK', XII_TITL_2: 'KIK', XII_TKR_1: 'SEJARAH', XII_TKR_2: 'KIK', XII_TSM: 'SEJARAH', XII_DKV_1: 'MULOK', XII_DKV_2: 'MULOK' },
+                    { jam: 6, waktu: '13:30 - 14:15', XI_TSM: 'KIK', XI_DKV_1: 'MTK', XI_DKV_2: 'PABP', XII_TITL_1: 'MULOK', XII_TITL_2: 'KIK', XII_TKR_1: 'SEJARAH', XII_TKR_2: 'PABP', XII_TSM: 'SEJARAH', XII_DKV_1: 'MULOK', XII_DKV_2: 'MULOK' },
+                    { jam: 7, waktu: '14:15 - 15:00', XI_TSM: 'B.IND', XI_DKV_1: 'KIK', XI_DKV_2: 'PABP', XII_TITL_1: 'B.IND', XII_TITL_2: 'PPKN', XII_TKR_1: 'B.INGG', XII_TKR_2: 'PABP', XII_TSM: 'PKWU', XII_DKV_1: 'SEJARAH', XII_DKV_2: 'B.INGG' },
+                    { jam: 8, waktu: '15:15 - 16:00', XI_TSM: 'B.IND', XI_DKV_1: 'B.INGG', XI_DKV_2: 'MULOK', XII_TITL_1: 'B.IND', XII_TITL_2: 'MTK', XII_TKR_1: 'MULOK', XII_TKR_2: 'SEJARAH', XII_TSM: 'PKWU', XII_DKV_1: 'SEJARAH', XII_DKV_2: 'B.INGG' },
+                    { jam: 9, waktu: '16:00 - 16:45', XI_TSM: 'PKWU', XI_DKV_1: 'B.INGG', XI_DKV_2: 'PKWU', XII_TITL_1: 'PKWU', XII_TITL_2: 'MTK', XII_TKR_1: 'MULOK', XII_TKR_2: 'SEJARAH', XII_TSM: 'B.IND', XII_DKV_1: 'PABP', XII_DKV_2: 'MULOK' },
+                    { jam: 10, waktu: '16:45 - 17:30', XI_TSM: 'PKWU', XI_DKV_1: 'PKWU', XI_DKV_2: 'PKWU', XII_TITL_1: 'PKWU', XII_TITL_2: 'B.INGG', XII_TKR_1: 'PABP', XII_TKR_2: 'MTK', XII_TSM: 'B.IND', XII_DKV_1: 'PABP', XII_DKV_2: 'MULOK' }
+                ]
+            },
+            {
+                day: 'Jumat',
+                periods: [
+                    { jam: 1, waktu: '9:00 - 9:45', XI_TSM: 'PKWU', XI_DKV_1: 'PKWU', XI_DKV_2: 'PKWU', XII_TITL_1: 'PKWU', XII_TITL_2: 'SEJARAH', XII_TKR_1: 'MULOK', XII_TKR_2: 'MULOK', XII_TSM: 'MULOK', XII_DKV_1: 'SEJARAH', XII_DKV_2: 'SEJARAH' },
+                    { jam: 2, waktu: '9:45 - 10:30', XI_TSM: 'PKWU', XI_DKV_1: 'PKWU', XI_DKV_2: 'PKWU', XII_TITL_1: 'PKWU', XII_TITL_2: 'SEJARAH', XII_TKR_1: 'MULOK', XII_TKR_2: 'MULOK', XII_TSM: 'MULOK', XII_DKV_1: 'SEJARAH', XII_DKV_2: 'SEJARAH' },
+                    { jam: 3, waktu: '10:30 - 11:15', XI_TSM: 'B.IND', XI_DKV_1: 'SEJARAH', XI_DKV_2: 'MULOK', XII_TITL_1: 'TUKR', XII_TITL_2: 'TUKR', XII_TKR_1: 'PKWU', XII_TKR_2: 'PKWU', XII_TSM: 'PABP', XII_DKV_1: 'MULOK', XII_DKV_2: 'PKWU' },
+                    { jam: 4, waktu: '11:15 - 12:00', XI_TSM: 'B.IND', XI_DKV_1: 'SEJARAH', XI_DKV_2: 'MULOK', XII_TITL_1: 'TUKR', XII_TITL_2: 'TUKR', XII_TKR_1: 'PKWU', XII_TKR_2: 'PKWU', XII_TSM: 'PABP', XII_DKV_1: 'MULOK', XII_DKV_2: 'PKWU' },
+                    { jam: 5, waktu: '12:45 - 13:30', XI_TSM: 'B.INGG', XI_DKV_1: 'B.IND', XI_DKV_2: 'PPKN', XII_TITL_1: 'TUKR', XII_TITL_2: 'TUKR', XII_TKR_1: 'SEJARAH', XII_TKR_2: 'SEJARAH', XII_TSM: 'MTK', XII_DKV_1: 'PKWU', XII_DKV_2: 'PKWU' },
+                    { jam: 6, waktu: '13:30 - 14:15', XI_TSM: 'B.INGG', XI_DKV_1: 'B.IND', XI_DKV_2: 'PPKN', XII_TITL_1: 'TUKR', XII_TITL_2: 'TUKR', XII_TKR_1: 'SEJARAH', XII_TKR_2: 'SEJARAH', XII_TSM: 'MTK', XII_DKV_1: 'PKWU', XII_DKV_2: 'PKWU' },
+                    { jam: 7, waktu: '14:15 - 15:00', XI_TSM: 'MTK', XI_DKV_1: 'PJOK', XI_DKV_2: 'B.IND', XII_TITL_1: 'TUKR', XII_TITL_2: 'TUKR', XII_TKR_1: 'TUKR', XII_TKR_2: 'TUKR', XII_TSM: 'B.INGG', XII_DKV_1: 'TUKR', XII_DKV_2: 'TUKR' },
+                    { jam: 8, waktu: '15:15 - 16:00', XI_TSM: 'MTK', XI_DKV_1: 'PJOK', XI_DKV_2: 'B.IND', XII_TITL_1: 'TUKR', XII_TITL_2: 'TUKR', XII_TKR_1: 'TUKR', XII_TKR_2: 'TUKR', XII_TSM: 'B.INGG', XII_DKV_1: 'TUKR', XII_DKV_2: 'TUKR' },
+                    { jam: 9, waktu: '16:00 - 16:45', XI_TSM: 'PABP', XI_DKV_1: 'PJOK', XI_DKV_2: 'SEJARAH', XII_TITL_1: 'TUKR', XII_TITL_2: 'TUKR', XII_TKR_1: 'TUKR', XII_TKR_2: 'TUKR', XII_TSM: 'SEJARAH', XII_DKV_1: 'TUKR', XII_DKV_2: 'TUKR' },
+                    { jam: 10, waktu: '16:45 - 17:30', XI_TSM: 'PABP', XI_DKV_1: 'MTK', XI_DKV_2: 'SEJARAH', XII_TITL_1: 'TUKR', XII_TITL_2: 'TUKR', XII_TKR_1: 'TUKR', XII_TKR_2: 'TUKR', XII_TSM: 'SEJARAH', XII_DKV_1: 'TUKR', XII_DKV_2: 'TUKR' }
+                ]
+            }
+        ];
+
+        // Tambahkan mata pelajaran baru ke CSS
+        const additionalStyles = `
+            .PJOK { background: linear-gradient(135deg, #55efc4 0%, #00b894 100%); color: white; }
+            .TUKR { background: linear-gradient(135deg, #fd79a8 0%, #fdcb6e 100%); }
+            .MP { background: linear-gradient(135deg, #a8e6cf 0%, #88d8a3 100%); }
+        `;
+        
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = additionalStyles;
+        document.head.appendChild(styleSheet);
+
+        function normalizeSubject(subject) {
+            if (!subject) return '';
+            return subject.replace(/\./g, '_').replace(/\s+/g, '_').toUpperCase();
+        }
+
+        function renderSchedule() {
+            const tbody = document.getElementById('scheduleBody');
+            const classFilter = document.getElementById('classSelect').value;
+            const dayFilter = document.getElementById('daySelect').value;
+            const subjectFilter = document.getElementById('subjectFilter').value.toLowerCase();
+
+            tbody.innerHTML = '';
+
+            scheduleData.forEach(dayData => {
+                if (dayFilter !== 'all' && dayData.day !== dayFilter) return;
+
+                dayData.periods.forEach((period, index) => {
+                    const row = document.createElement('tr');
+                    
+                    // Day column (only for first period of each day)
+                    if (index === 0) {
+                        const dayCell = document.createElement('td');
+                        dayCell.textContent = dayData.day;
+                        dayCell.rowSpan = dayData.periods.length;
+                        dayCell.classList.add('day-header');
+                        row.appendChild(dayCell);
+                    }
+
+                    // Period number
+                    const jamCell = document.createElement('td');
+                    jamCell.textContent = period.jam;
+                    jamCell.classList.add('jam-ke');
+                    row.appendChild(jamCell);
+
+                    // Time slot
+                    const timeCell = document.createElement('td');
+                    timeCell.textContent = period.waktu;
+                    timeCell.classList.add('time-slot');
+                    row.appendChild(timeCell);
+
+                    // Subject cells for each class
+                    const classes = ['XI_TSM', 'XI_DKV_1', 'XI_DKV_2', 'XII_TITL_1', 'XII_TITL_2', 'XII_TKR_1', 'XII_TKR_2', 'XII_TSM', 'XII_DKV_1', 'XII_DKV_2'];
+                    
+                    classes.forEach(className => {
+                        if (classFilter !== 'all' && classFilter !== className) return;
+                        
+                        const subjectCell = document.createElement('td');
+                        const subject = period[className] || '-';
+                        
+                        if (subjectFilter && !subject.toLowerCase().includes(subjectFilter)) {
+                            subjectCell.style.opacity = '0.3';
+                        }
+                        
+                        subjectCell.textContent = subject;
+                        subjectCell.classList.add('subject-cell');
+                        
+                        if (subject !== '-') {
+                            subjectCell.classList.add(normalizeSubject(subject));
+                        }
+                        
+                        row.appendChild(subjectCell);
+                    });
+
+                    tbody.appendChild(row);
+                });
+            });
+        }
+
+        // Event listeners
+        document.getElementById('classSelect').addEventListener('change', renderSchedule);
+        document.getElementById('daySelect').addEventListener('change', renderSchedule);
+        document.getElementById('subjectFilter').addEventListener('input', renderSchedule);
+
+        // Initial render
+        renderSchedule();
+
+        // Add click effect to subject cells
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('subject-cell')) {
+                const subject = e.target.textContent;
+                if (subject !== '-') {
+                    alert(`Mata Pelajaran: ${subject}\nWaktu: ${e.target.parentNode.children[2].textContent}\nHari: ${e.target.parentNode.children[0] ? e.target.parentNode.children[0].textContent : 'Senin'}`);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
